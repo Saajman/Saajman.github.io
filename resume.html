@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stephen Amihere — Interactive Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#6ee7b7;
+      --muted:#9aa7bd;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071427 0%, #071b2a 60%);color:#e6eef6}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:48px 20px}
+
+    /* Header / Hero */
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#5eead4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#052;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .intro h1{font-size:clamp(24px,4vw,40px);margin:0 0 6px 0}
+    .intro p{margin:0;color:var(--muted)}
+    nav{display:flex;gap:12px}
+    .btn{padding:8px 14px;border-radius:10px;background:var(--glass);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.04)}
+
+    /* sections */
+    main{margin-top:36px}
+    section{margin:60px 0;padding:28px;border-radius:14px;background:linear-gradient(180deg,var(--glass),var(--glass-2));box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .split{display:grid;grid-template-columns:1fr 360px;gap:28px}
+    @media (max-width:900px){.split{grid-template-columns:1fr} .brand .intro{display:none}}
+
+    /* timeline */
+    .timeline{position:relative;padding-left:24px}
+    .timeline::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:3px;background:linear-gradient(180deg,var(--accent),transparent)}
+    .entry{position:relative;margin:18px 0;padding-left:22px}
+    .entry .dot{position:absolute;left:-15px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(110,231,183,0.06)}
+    .entry h4{margin:0 0 6px}
+    .muted{color:var(--muted);font-size:0.95rem}
+
+    /* skills */
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .skill{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px}
+    .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:10px;overflow:hidden;margin-top:8px}
+    .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#34d399)}
+
+    /* projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .card{padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);transition:transform .28s ease,box-shadow .28s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(2,6,23,0.6)}
+    .card h5{margin:0 0 8px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:0.85rem}
+
+    /* contact */
+    .contact{display:flex;flex-direction:column;gap:8px}
+    .socials{display:flex;gap:10px}
+    .socials a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02)}
+
+    footer{text-align:center;margin-top:28px;color:var(--muted);font-size:0.9rem}
+
+    /* small helpers */
+    .lead{font-size:1.05rem;color:var(--muted);}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SA</div>
+        <div class="intro">
+          <h1>Stephen Amihere</h1>
+          <p class="muted">AWS Cloud Solutions Architect trainee • Customer Service & IT Support • Cloud-native engineering</p>
+        </div>
+      </div>
+      <nav>
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" href="#timeline">Timeline</a>
+        <a class="btn" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="hero">
+        <div class="split">
+          <div>
+            <h2 style="margin:0 0 8px">Hello — I’m Stephen. I turn cloud ideas into reliable systems.</h2>
+            <p class="lead">I design secure, scalable AWS infrastructure and automate workflows with Terraform, Lambda, and CI/CD. I enjoy turning complex cloud problems into clear, maintainable solutions that teams can trust.</p>
+
+            <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+              <a class="btn" href="mailto:amiherestephen54@gmail.com">Email me</a>
+              <a class="btn" href="https://linkedin.com/in/stephen-amihere" target="_blank">LinkedIn</a>
+              <a class="btn" href="https://github.com/Saajman/Designing-and-Deploying-a-Tiered-VPC-Architecture" target="_blank">Featured Project</a>
+            </div>
+
+            <div style="margin-top:26px">
+              <h3 style="margin:0 0 8px">Quick facts</h3>
+              <div class="chips">
+                <span class="chip">Based in Accra, Ghana</span>
+                <span class="chip">National Service: Tema Oil Refinery</span>
+                <span class="chip">Open to Cloud & DevOps roles</span>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div style="padding:18px;border-radius:12px;background:linear-gradient(180deg,#051226, #081725);">
+              <h4 style="margin:0 0 6px">Contact</h4>
+              <p class="muted" style="margin:0">amiherestephen54@gmail.com</p>
+              <p class="muted" style="margin:0">055 930 9020</p>
+              <p class="muted" style="margin:6px 0 0">Accra, Ghana</p>
+            </div>
+
+            <div style="margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)">
+              <h4 style="margin:0 0 8px">Education</h4>
+              <p class="muted" style="margin:0">BBA — University of Professional Studies, Accra (UPSA)</p>
+              <p class="muted" style="margin:6px 0 0">Graduated: 09/2023</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section id="timeline">
+        <h3>Timeline</h3>
+        <div class="timeline">
+          <div class="entry">
+            <div class="dot"></div>
+            <h4>AWS Cloud Solutions Architect Trainee — Azubi-Africa <span class="muted">05/2025 – 09/2025</span></h4>
+            <p class="muted">Designed serverless translation pipelines with Lambda, S3, IAM, Translate. Provisioned infrastructure with Terraform and automated workflows using Python & Boto3.</p>
+          </div>
+
+          <div class="entry">
+            <div class="dot"></div>
+            <h4>Customer Service & IT Support — Yellow Card Company Ltd <span class="muted">11/2022 – 05/2023</span></h4>
+            <p class="muted">Delivered multi-channel technical support with a 95% resolution rate. Improved customer retention by 20% and reduced average resolution time by 30%.</p>
+          </div>
+
+          <div class="entry">
+            <div class="dot"></div>
+            <h4>Intern — Procurement, Tema Oil Refinery Company Ltd <span class="muted">07/2022 – 08/2022</span></h4>
+            <p class="muted">Conducted vendor assessments across 15+ suppliers, achieving estimated 8–10% cost savings and improving audit readiness by 20%.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <h3>Skills & Tooling</h3>
+        <div class="skills" style="margin-top:12px">
+          <div class="skill">
+            <strong>AWS & Cloud Architecture</strong>
+            <div class="bar" data-value="90"><i></i></div>
+            <div style="margin-top:8px" class="muted">Auto Scaling, Load Balancing, VPC, IAM</div>
+          </div>
+
+          <div class="skill">
+            <strong>DevOps & IaC</strong>
+            <div class="bar" data-value="84"><i></i></div>
+            <div style="margin-top:8px" class="muted">Terraform, Docker, Kubernetes</div>
+          </div>
+
+          <div class="skill">
+            <strong>Scripting & Automation</strong>
+            <div class="bar" data-value="78"><i></i></div>
+            <div style="margin-top:8px" class="muted">Bash, Python, AWS CLI</div>
+          </div>
+
+          <div class="skill">
+            <strong>Monitoring & Security</strong>
+            <div class="bar" data-value="82"><i></i></div>
+            <div style="margin-top:8px" class="muted">CloudWatch, IAM, Best Practices</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h3>Selected Projects</h3>
+        <div class="projects" style="margin-top:12px">
+          <article class="card">
+            <h5>Designing & Deploying a Tiered VPC Architecture</h5>
+            <p class="muted">Multi-AZ VPC with public & private subnets, Auto Scaling, ALB, monitoring via CloudWatch. Achieved high availability and automated scaling.</p>
+            <div style="margin-top:10px" class="chips">
+              <span class="chip">AWS</span>
+              <span class="chip">Terraform</span>
+              <span class="chip">CloudWatch</span>
+            </div>
+            <p style="margin-top:10px"><a href="https://github.com/Saajman/Designing-and-Deploying-a-Tiered-VPC-Architecture" target="_blank">View on GitHub</a></p>
+          </article>
+
+          <article class="card">
+            <h5>Deploying Nginx on Kubernetes</h5>
+            <p class="muted">Deployed Nginx via Minikube with YAML manifests, ConfigMaps, NodePort exposure and zero-downtime rolling updates.</p>
+            <div style="margin-top:10px" class="chips">
+              <span class="chip">Kubernetes</span>
+              <span class="chip">Minikube</span>
+              <span class="chip">Docker</span>
+            </div>
+            <p style="margin-top:10px"><a href="https://github.com/Saajman/DEPLOYING-NGINX-ON-KUBERNETES" target="_blank">View on GitHub</a></p>
+          </article>
+
+          <article class="card">
+            <h5>AWS Translate Automation with S3 & Lambda</h5>
+            <p class="muted">Serverless translation pipeline, automated with Terraform and Lambda, secure IAM roles and IaC for reproducible deployments.</p>
+            <div style="margin-top:10px" class="chips">
+              <span class="chip">Serverless</span>
+              <span class="chip">Lambda</span>
+              <span class="chip">Terraform</span>
+            </div>
+            <p style="margin-top:10px"><a href="#">Repo (coming)</a></p>
+          </article>
+
+          <article class="card">
+            <h5>Customer Support & Onboarding Guides</h5>
+            <p class="muted">Designed onboarding guides and FAQs that improved user adoption and reduced support load.</p>
+            <div style="margin-top:10px" class="chips">
+              <span class="chip">User Support</span>
+              <span class="chip">Documentation</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h3>Get in touch</h3>
+        <div class="split" style="align-items:start">
+          <div>
+            <p class="lead">If you like what you see — let's chat about cloud projects, internships, or roles. I respond quickly to opportunities that involve infrastructure, automation, and learning-focused teams.</p>
+            <form class="contact" onsubmit="sendEmail(event)">
+              <input name="name" placeholder="Your name" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+              <input name="email" type="email" placeholder="Your email" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+              <textarea name="message" placeholder="Message" rows="4" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit"></textarea>
+              <div style="display:flex;gap:12px"><button class="btn" type="submit">Send</button><a class="btn" href="mailto:amiherestephen54@gmail.com">Or mail directly</a></div>
+            </form>
+          </div>
+
+          <aside>
+            <div style="padding:18px;border-radius:12px;background:linear-gradient(180deg,#051226, #081725);">
+              <h4 style="margin:0 0 6px">Socials</h4>
+              <div class="socials" style="margin-top:8px">
+                <a href="https://linkedin.com/in/stephen-amihere" target="_blank">LinkedIn</a>
+                <a href="https://github.com/Saajman" target="_blank">GitHub</a>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)">
+              <h4 style="margin:0 0 8px">Contact</h4>
+              <p class="muted" style="margin:0">amiherestephen54@gmail.com</p>
+              <p class="muted" style="margin:6px 0 0">055 930 9020</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        Built with care — interactive portfolio generated from resume. © Stephen Amihere
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Animate skill bars
+    document.querySelectorAll('.bar').forEach(bar => {
+      const value = bar.getAttribute('data-value') || 60;
+      gsap.to(bar.querySelector('i'),{width: value + '%',duration:1.2,ease:'power3.out',scrollTrigger:{trigger:bar,start:'top 80%'}})
+    })
+
+    // Fade-in sections
+    gsap.utils.toArray('section').forEach((sec, i) => {
+      gsap.from(sec,{y:30,autoAlpha:0,duration:0.9,delay:0.06*i,ease:'power2.out',scrollTrigger:{trigger:sec,start:'top 85%'}})
+    })
+
+    // Cards hover micro-anim
+    document.querySelectorAll('.card').forEach(card=>{
+      card.addEventListener('mousemove',e=>{
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) - rect.width/2;
+        const y = (e.clientY - rect.top) - rect.height/2;
+        gsap.to(card,{rotateY: x/40, rotateX: -y/40, scale:1.02, transformPerspective:600, ease:'power2.out',duration:0.4})
+      })
+      card.addEventListener('mouseleave',()=>{gsap.to(card,{rotateY:0,rotateX:0,scale:1,duration:0.6,ease:'power2.out'})})
+    })
+
+    // Simple sendEmail handler (opens mail client)
+    function sendEmail(e){
+      e.preventDefault();
+      const form = e.target;
+      const name = encodeURIComponent(form.name.value);
+      const email = encodeURIComponent(form.email.value);
+      const message = encodeURIComponent(form.message.value + '\n\n— ' + name + ' (' + email + ')');
+      window.location.href = `mailto:amiherestephen54@gmail.com?subject=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${message}`;
+    }
+
+    // Tiny entrance animation for header
+    gsap.from('.logo',{scale:0,rotation:45,duration:0.8,delay:0.15,ease:'back.out(1.7)'});
+    gsap.from('.intro h1',{x:-20,autoAlpha:0,duration:0.6,delay:0.2});
+  </script>
+</body>
+</html>
